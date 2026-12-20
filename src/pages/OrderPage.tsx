@@ -16,8 +16,8 @@ export function OrderPage() {
     setItems(next.filter((item) => item.quantity > 0))
   }
 
-  function submit() {
-    const id = placeOrder(customer.trim(), items)
+  async function submit() {
+    const id = await placeOrder(customer.trim(), items)
     window.location.hash = `/payment/${id}`
   }
 
