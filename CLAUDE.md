@@ -26,7 +26,7 @@ A small coffee ordering site. It shows one way of working: PRD → design system
 - A PRD covers one thing a user wants to do, not one screen.
 - Use components and values from `src/design-system/`. Do not write colours or spacing directly in `src/pages/`.
 - Use the same names in Figma and code.
-- Use fake data only. No real payments, logins or servers.
+- Use fake data only. No real payments or logins. The only server is the Supabase database for orders (see `supabase/schema.sql`).
 - Keep interface text in simple English.
 - Change Confluence or Figma only when asked.
 - Commit only when asked.
@@ -37,7 +37,8 @@ A small coffee ordering site. It shows one way of working: PRD → design system
 
 - `src/design-system/`: colours, spacing, shared components
 - `src/pages/`: order, staff, payment
-- `src/orders.ts`: the only file that reads and saves orders
+- `src/orders.ts`: the only file that reads and saves orders. Uses Supabase when `.env.local` has its settings, otherwise saves in the browser
+- `supabase/schema.sql`: database tables. A new order field needs a column here too
 - `src/menu.ts`: drinks and prices
 - `docs/brief.md`: purpose, decisions and remaining work (Korean)
 - `docs/demo-script.md`: demo steps and what to say
