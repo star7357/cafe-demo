@@ -1,0 +1,214 @@
+/* Layout only. Every colour and space comes from src/design-system/tokens.css. */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.top-bar > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  max-width: var(--size-page);
+  height: var(--size-top-bar);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.top-bar strong {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  padding: var(--space-xs);
+  background: var(--color-muted);
+  border-radius: var(--radius-sm);
+}
+
+.tabs a {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: calc(var(--radius-sm) - 2px);
+  color: var(--color-muted-foreground);
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.tabs a:hover {
+  color: var(--color-foreground);
+}
+
+.tabs a[aria-current='page'] {
+  background: var(--color-card);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-foreground);
+}
+
+/* Phones: the tabs get their own line. */
+@media (max-width: 480px) {
+  .top-bar > div {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    height: auto;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .tabs {
+    order: 1;
+    width: 100%;
+  }
+
+  .tabs a {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: var(--size-page);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.row > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.grow {
+  flex: 1;
+}
+
+.muted {
+  color: var(--color-muted-foreground);
+}
+
+.strong {
+  font-weight: var(--weight-medium);
+}
+
+.empty {
+  padding: var(--space-lg) 0;
+  color: var(--color-muted-foreground);
+  text-align: center;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.order-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.menu {
+  display: grid;
+  /* Takes all the free space, so the cart keeps its own width. */
+  flex: 999 1 calc(var(--size-menu-card) * 2 + var(--space-md));
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--size-menu-card), 100%), 1fr));
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.cart {
+  position: sticky;
+  top: calc(var(--size-top-bar) + var(--space-lg));
+  flex: 1 1 var(--size-side);
+  min-width: 0;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: var(--weight-medium);
+}
+
+.quantity span {
+  min-width: var(--space-lg);
+  text-align: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--size-menu-card), 100%), 1fr));
+  align-items: start;
+  gap: var(--space-md);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-muted);
+  border-radius: var(--radius-md);
+}
+
+.checkout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: var(--size-checkout);
+  margin: 0 auto;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+  color: var(--color-muted-foreground);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+.steps li {
+  padding-top: var(--space-sm);
+  border-top: var(--space-xs) solid var(--color-border);
+}
+
+.steps .done {
+  border-color: var(--color-primary);
+  color: var(--color-foreground);
+}
+
+.pay-with {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
